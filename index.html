@@ -25,12 +25,12 @@
       </div>
 
       <div class="flex items-center gap-3">
-        <button onclick="abrirModalLogin()" id="btnUser" class="text-sm bg-slate-100 hover:bg-slate-200 px-3 py-2 rounded-full flex items-center gap-2 transition">
+        <button type="button" onclick="abrirModalLogin()" id="btnUser" class="text-sm bg-slate-100 hover:bg-slate-200 px-3 py-2 rounded-full flex items-center gap-2 transition">
           <i class="fa-regular fa-user text-emerald-600"></i>
           <span id="userLabel">Ingresar</span>
         </button>
 
-        <button onclick="toggleCarrito()" class="relative bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-full font-medium flex items-center gap-2 transition shadow-sm">
+        <button type="button" onclick="toggleCarrito()" class="relative bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-full font-medium flex items-center gap-2 transition shadow-sm">
           <i class="fa-solid fa-cart-shopping"></i>
           <span class="hidden sm:inline">Carrito</span>
           <span id="cartCount" class="bg-amber-400 text-slate-900 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
@@ -48,11 +48,11 @@
 
     <div class="flex flex-col sm:flex-row justify-between gap-3 items-center">
       <div id="categoriasContainer" class="flex gap-2 overflow-x-auto w-full sm:w-auto pb-1">
-        <button onclick="filtrarCategoria('Todas', this)" class="cat-btn bg-slate-900 text-white px-4 py-1.5 rounded-full text-sm font-medium">Todas</button>
-        <button onclick="filtrarCategoria('Macetas', this)" class="cat-btn bg-white text-slate-700 border px-4 py-1.5 rounded-full text-sm font-medium hover:bg-slate-100">Macetas</button>
-        <button onclick="filtrarCategoria('Sublimación', this)" class="cat-btn bg-white text-slate-700 border px-4 py-1.5 rounded-full text-sm font-medium hover:bg-slate-100">Sublimación</button>
-        <button onclick="filtrarCategoria('Serigrafía', this)" class="cat-btn bg-white text-slate-700 border px-4 py-1.5 rounded-full text-sm font-medium hover:bg-slate-100">Serigrafía</button>
-        <button onclick="filtrarCategoria('Combos', this)" class="cat-btn bg-white text-slate-700 border px-4 py-1.5 rounded-full text-sm font-medium hover:bg-slate-100">Combos Regalo</button>
+        <button type="button" onclick="filtrarCategoria('Todas', this)" class="cat-btn bg-slate-900 text-white px-4 py-1.5 rounded-full text-sm font-medium">Todas</button>
+        <button type="button" onclick="filtrarCategoria('Macetas', this)" class="cat-btn bg-white text-slate-700 border px-4 py-1.5 rounded-full text-sm font-medium hover:bg-slate-100">Macetas</button>
+        <button type="button" onclick="filtrarCategoria('Sublimación', this)" class="cat-btn bg-white text-slate-700 border px-4 py-1.5 rounded-full text-sm font-medium hover:bg-slate-100">Sublimación</button>
+        <button type="button" onclick="filtrarCategoria('Serigrafía', this)" class="cat-btn bg-white text-slate-700 border px-4 py-1.5 rounded-full text-sm font-medium hover:bg-slate-100">Serigrafía</button>
+        <button type="button" onclick="filtrarCategoria('Combos', this)" class="cat-btn bg-white text-slate-700 border px-4 py-1.5 rounded-full text-sm font-medium hover:bg-slate-100">Combos Regalo</button>
       </div>
       <input type="text" id="buscador" oninput="renderProductos()" placeholder="Buscar producto..." class="w-full sm:w-64 px-4 py-1.5 rounded-full border border-slate-300 text-sm focus:outline-none focus:border-emerald-500">
     </div>
@@ -60,6 +60,7 @@
 
   <!-- CATÁLOGO DE PRODUCTOS -->
   <main class="max-w-6xl mx-auto px-4 pb-16">
+    <div id="estadoApiBanner" class="hidden mb-4 bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm rounded-xl p-3"></div>
     <div id="loader" class="text-center py-12">
       <i class="fa-solid fa-circle-notch fa-spin text-3xl text-emerald-600"></i>
       <p class="text-slate-500 mt-2 text-sm">Cargando catálogo...</p>
@@ -70,7 +71,7 @@
   <!-- FOOTER CON ACCESO ADMIN -->
   <footer class="bg-slate-900 text-slate-400 py-6 text-center text-sm">
     <p>© 2026 Sublivars - Todos los derechos reservados.</p>
-    <button onclick="abrirAdmin()" class="mt-2 text-xs text-slate-500 hover:text-slate-300 underline">
+    <button type="button" onclick="abrirAdmin()" class="mt-2 text-xs text-slate-500 hover:text-slate-300 underline">
       <i class="fa-solid fa-lock mr-1"></i>Panel Administrador
     </button>
   </footer>
@@ -106,7 +107,7 @@
     <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
       <div class="p-4 border-b flex justify-between items-center bg-slate-50">
         <h3 class="font-bold text-lg"><i class="fa-solid fa-bag-shopping text-emerald-600 mr-2"></i>Tu Pedido</h3>
-        <button onclick="toggleCarrito()" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+        <button type="button" onclick="toggleCarrito()" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
       </div>
 
       <div id="listaCarrito" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
@@ -116,7 +117,7 @@
           <span>Total estimado:</span>
           <span id="cartTotal" class="text-emerald-700">S/ 0.00</span>
         </div>
-        <button onclick="procesarPedidoWhatsApp()" id="btnEnviarWA" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 shadow-md transition">
+        <button type="button" onclick="procesarPedidoWhatsApp()" id="btnEnviarWA" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 shadow-md transition">
           <i class="fa-brands fa-whatsapp text-xl"></i>
           <span>Enviar Pedido a WhatsApp</span>
         </button>
@@ -154,13 +155,13 @@
           <h3 class="font-bold text-lg"><i class="fa-solid fa-shield-halved text-amber-400 mr-2"></i>Administración Sublivars</h3>
           <p id="adminInfoHeader" class="text-xs text-slate-400"></p>
         </div>
-        <button onclick="cerrarModal('modalAdmin')" class="text-slate-300 hover:text-white text-2xl">&times;</button>
+        <button type="button" onclick="cerrarModal('modalAdmin')" class="text-slate-300 hover:text-white text-2xl">&times;</button>
       </div>
 
       <div class="flex border-b bg-slate-100 px-4 pt-2 gap-2 overflow-x-auto">
-        <button onclick="cambiarTabAdmin('pedidos')" id="tabBtnPedidos" class="px-4 py-2 bg-white rounded-t-lg font-semibold text-sm text-emerald-700 border-t border-x">Pedidos</button>
-        <button onclick="cambiarTabAdmin('productos')" id="tabBtnProductos" class="px-4 py-2 text-slate-600 font-semibold text-sm">Catálogo</button>
-        <button onclick="cambiarTabAdmin('admins')" id="tabBtnAdmins" class="hidden px-4 py-2 text-slate-600 font-semibold text-sm">Permisos Admin</button>
+        <button type="button" onclick="cambiarTabAdmin('pedidos')" id="tabBtnPedidos" class="px-4 py-2 bg-white rounded-t-lg font-semibold text-sm text-emerald-700 border-t border-x">Pedidos</button>
+        <button type="button" onclick="cambiarTabAdmin('productos')" id="tabBtnProductos" class="px-4 py-2 text-slate-600 font-semibold text-sm">Catálogo</button>
+        <button type="button" onclick="cambiarTabAdmin('admins')" id="tabBtnAdmins" class="hidden px-4 py-2 text-slate-600 font-semibold text-sm">Permisos Admin</button>
       </div>
 
       <!-- Contenido Tab Pedidos -->
@@ -251,29 +252,58 @@
     const MONEDA = "S/";
     // ==========================================
 
+    const PRODUCTOS_DEMO = [
+      { id: "DEMO-1", nombre: "Maceta Cerámica Mini", categoria: "Macetas", precio: 18.00, descripcion: "Maceta decorativa lista para regalo.", imagen: "https://via.placeholder.com/300x200?text=Maceta+Sublivars", estado: "Activo" },
+      { id: "DEMO-2", nombre: "Taza Sublimada Personalizada", categoria: "Sublimación", precio: 22.00, descripcion: "Sublimación full color de alta duración.", imagen: "https://via.placeholder.com/300x200?text=Sublimacion", estado: "Activo" },
+      { id: "DEMO-3", nombre: "Polo Serigrafía Algodón", categoria: "Serigrafía", precio: 35.00, descripcion: "Estampado textil resistente al lavado.", imagen: "https://via.placeholder.com/300x200?text=Serigrafia", estado: "Activo" },
+      { id: "DEMO-4", nombre: "Combo Regalo Especial", categoria: "Combos", precio: 55.00, descripcion: "Maceta + taza personalizada en caja.", imagen: "https://via.placeholder.com/300x200?text=Combo+Regalo", estado: "Activo" }
+    ];
+
     let productos = [];
     let carrito = JSON.parse(localStorage.getItem("sublivars_cart")) || [];
     let usuario = JSON.parse(localStorage.getItem("sublivars_user")) || null;
     let categoriaActual = "Todas";
     let adminCreds = { user: "", pass: "", rol: "" };
 
-    window.onload = () => {
+    function apiConfigurada() {
+      return API_URL && API_URL.startsWith("https://script.google.com/macros/s/") && !API_URL.includes("TU_URL_DE_APPS_SCRIPT");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
       actualizarUIUsuario();
       actualizarUICarrito();
       cargarProductos();
-    };
+    });
 
     async function cargarProductos() {
+      const loader = document.getElementById("loader");
+      const banner = document.getElementById("estadoApiBanner");
+
+      if (!apiConfigurada()) {
+        productos = PRODUCTOS_DEMO;
+        loader.classList.add("hidden");
+        banner.classList.remove("hidden");
+        banner.innerHTML = "<b>Modo vista previa:</b> Aún no has pegado tu URL real de Google Apps Script en <code>API_URL</code>. El login local y el carrito funcionan, pero para guardar en Sheets debes configurar <code>API_URL</code>.";
+        renderProductos();
+        return;
+      }
+
       try {
         const res = await fetch(`${API_URL}?action=getProductos`);
         const json = await res.json();
         if (json.status === "ok") {
           productos = json.data;
-          document.getElementById("loader").classList.add("hidden");
+          loader.classList.add("hidden");
           renderProductos();
+        } else {
+          throw new Error(json.msg || "Respuesta inválida");
         }
       } catch (e) {
-        document.getElementById("loader").innerHTML = `<p class="text-red-500">Error al conectar con la base de datos. Verifica la URL de Apps Script.</p>`;
+        productos = PRODUCTOS_DEMO;
+        loader.classList.add("hidden");
+        banner.classList.remove("hidden");
+        banner.innerHTML = "<b>Aviso de conexión:</b> No se pudo leer Google Sheets (verifica que la Web App esté publicada con acceso <b>Cualquier persona</b> y que hayas creado una <b>Nueva versión</b>). Mostrando catálogo de respaldo.";
+        renderProductos();
       }
     }
 
@@ -298,7 +328,7 @@
       const filtrados = productos.filter(p =>
         p.estado === "Activo" &&
         (categoriaActual === "Todas" || p.categoria === categoriaActual) &&
-        (p.nombre.toLowerCase().includes(texto) || p.descripcion.toLowerCase().includes(texto))
+        (String(p.nombre).toLowerCase().includes(texto) || String(p.descripcion).toLowerCase().includes(texto))
       );
 
       filtrados.forEach(p => {
@@ -311,7 +341,7 @@
               <p class="text-slate-500 text-xs mt-1 flex-1">${p.descripcion}</p>
               <div class="mt-4 flex items-center justify-between pt-3 border-t">
                 <span class="font-bold text-lg text-slate-900">${MONEDA} ${Number(p.precio).toFixed(2)}</span>
-                <button onclick="agregarAlCarrito('${p.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm px-3 py-1.5 rounded-lg font-medium transition">
+                <button type="button" onclick="agregarAlCarrito('${p.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm px-3 py-1.5 rounded-lg font-medium transition">
                   + Agregar
                 </button>
               </div>
@@ -324,9 +354,9 @@
     // --- GESTIÓN DE USUARIO ---
     function abrirModalLogin() {
       if (usuario) {
-        document.getElementById("inpCelular").value = usuario.celular;
-        document.getElementById("inpNombre").value = usuario.nombre;
-        document.getElementById("inpEdad").value = usuario.edad;
+        document.getElementById("inpCelular").value = usuario.celular || "";
+        document.getElementById("inpNombre").value = usuario.nombre || "";
+        document.getElementById("inpEdad").value = usuario.edad || "";
       }
       document.getElementById("modalLogin").classList.remove("hidden");
     }
@@ -347,12 +377,23 @@
         edad: document.getElementById("inpEdad").value.trim()
       };
 
-      await fetch(API_URL, { method: "POST", body: JSON.stringify(dataUser) });
-      usuario = dataUser;
-      localStorage.setItem("sublivars_user", JSON.stringify(usuario));
-      actualizarUIUsuario();
-      cerrarModal("modalLogin");
-      btn.disabled = false; btn.innerText = "Continuar";
+      try {
+        if (apiConfigurada()) {
+          await fetch(API_URL, { method: "POST", body: JSON.stringify(dataUser) });
+        }
+        usuario = dataUser;
+        localStorage.setItem("sublivars_user", JSON.stringify(usuario));
+        actualizarUIUsuario();
+        cerrarModal("modalLogin");
+      } catch (err) {
+        alert("No se pudo sincronizar con Google Sheets, pero se guardó en tu dispositivo.");
+        usuario = dataUser;
+        localStorage.setItem("sublivars_user", JSON.stringify(usuario));
+        actualizarUIUsuario();
+        cerrarModal("modalLogin");
+      } finally {
+        btn.disabled = false; btn.innerText = "Continuar";
+      }
     }
 
     function actualizarUIUsuario() {
@@ -412,9 +453,9 @@
                 <p class="text-xs text-slate-500">${MONEDA} ${Number(item.precio).toFixed(2)} c/u</p>
               </div>
               <div class="flex items-center gap-2 bg-white border rounded-lg px-2 py-1">
-                <button onclick="cambiarCantidad(${idx}, -1)" class="text-slate-600 font-bold px-1">-</button>
+                <button type="button" onclick="cambiarCantidad(${idx}, -1)" class="text-slate-600 font-bold px-1">-</button>
                 <span class="text-sm font-semibold">${item.cantidad}</span>
-                <button onclick="cambiarCantidad(${idx}, 1)" class="text-emerald-600 font-bold px-1">+</button>
+                <button type="button" onclick="cambiarCantidad(${idx}, 1)" class="text-emerald-600 font-bold px-1">+</button>
               </div>
             </div>
             <input type="text" value="${item.nota || ""}" oninput="actualizarNota(${idx}, this.value)" placeholder="Personalización (ej. nombre, color)..." class="mt-2 w-full text-xs border rounded px-2 py-1.5 bg-white">
@@ -445,46 +486,37 @@
       });
 
       const detalleTexto = lineasDetalle.join(" | ");
+      let idPedido = "PED-LOCAL";
 
       try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "crearPedido",
-            celular: usuario.celular,
-            nombre: usuario.nombre,
-            detalle: detalleTexto,
-            total: Number(total.toFixed(2))
-          })
-        });
-        const json = await res.json();
-
-        if (json.status === "ok") {
-          const msgWA = `¡Hola *Sublivars*! 👋 Quiero realizar el siguiente pedido:
-
-` +
-                        `*Código:* ${json.idPedido}
-` +
-                        `*Cliente:* ${usuario.nombre} (${usuario.celular})
-
-` +
-                        `*Productos:*
-- ${lineasDetalle.join("
-- ")}
-
-` +
-                        `*Total estimado:* ${MONEDA} ${total.toFixed(2)}
-
-` +
-                        `Quedo atento(a) para coordinar el pago y entrega.`;
-
-          carrito = [];
-          guardarCarrito();
-          toggleCarrito();
-          window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msgWA)}`, "_blank");
+        if (apiConfigurada()) {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            body: JSON.stringify({
+              action: "crearPedido",
+              celular: usuario.celular,
+              nombre: usuario.nombre,
+              detalle: detalleTexto,
+              total: Number(total.toFixed(2))
+            })
+          });
+          const json = await res.json();
+          if (json.status === "ok") idPedido = json.idPedido;
         }
+
+        const msgWA = `¡Hola *Sublivars*! 👋 Quiero realizar el siguiente pedido:\n\n` +
+                      `*Código:* ${idPedido}\n` +
+                      `*Cliente:* ${usuario.nombre} (${usuario.celular})\n\n` +
+                      `*Productos:*\n- ${lineasDetalle.join("\n- ")}\n\n` +
+                      `*Total estimado:* ${MONEDA} ${total.toFixed(2)}\n\n` +
+                      `Quedo atento(a) para coordinar el pago y entrega.`;
+
+        carrito = [];
+        guardarCarrito();
+        toggleCarrito();
+        window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msgWA)}`, "_blank");
       } catch (e) {
-        alert("Hubo un error al registrar el pedido. Intenta nuevamente.");
+        alert("Hubo un error al registrar el pedido en Sheets. Revisa la URL de Apps Script.");
       } finally {
         btn.disabled = false;
         btn.innerHTML = `<i class="fa-brands fa-whatsapp text-xl"></i><span>Enviar Pedido a WhatsApp</span>`;
@@ -498,29 +530,35 @@
 
     async function autenticarAdmin(e) {
       e.preventDefault();
+      if (!apiConfigurada()) {
+        return alert("Configura primero API_URL con tu Web App de Google Apps Script para validar administradores.");
+      }
+
       const btn = document.getElementById("btnIngresarAdmin");
       btn.disabled = true; btn.innerText = "Verificando...";
 
       const user = document.getElementById("admLoginUser").value.trim();
       const pass = document.getElementById("admLoginPass").value.trim();
 
-      const res = await fetch(`${API_URL}?action=loginAdmin&user=${encodeURIComponent(user)}&pass=${encodeURIComponent(pass)}`);
-      const json = await res.json();
+      try {
+        const res = await fetch(`${API_URL}?action=loginAdmin&user=${encodeURIComponent(user)}&pass=${encodeURIComponent(pass)}`);
+        const json = await res.json();
+        if (json.status !== "ok") return alert(json.msg);
 
-      btn.disabled = false; btn.innerText = "Entrar";
+        adminCreds = { user, pass, rol: json.admin.rol };
+        cerrarModal("modalLoginAdmin");
+        document.getElementById("adminInfoHeader").innerText = `Sesión: ${json.admin.nombre} (${json.admin.rol})`;
+        document.getElementById("modalAdmin").classList.remove("hidden");
+        document.getElementById("tabBtnAdmins").classList.toggle("hidden", json.admin.rol !== "SuperAdmin");
 
-      if (json.status !== "ok") return alert(json.msg);
-
-      adminCreds = { user, pass, rol: json.admin.rol };
-      cerrarModal("modalLoginAdmin");
-      document.getElementById("adminInfoHeader").innerText = `Sesión: ${json.admin.nombre} (${json.admin.rol})`;
-      document.getElementById("modalAdmin").classList.remove("hidden");
-
-      document.getElementById("tabBtnAdmins").classList.toggle("hidden", json.admin.rol !== "SuperAdmin");
-
-      cargarPedidosAdmin();
-      renderProductosAdmin();
-      if (json.admin.rol === "SuperAdmin") cargarListaAdmins();
+        cargarPedidosAdmin();
+        renderProductosAdmin();
+        if (json.admin.rol === "SuperAdmin") cargarListaAdmins();
+      } catch (err) {
+        alert("Error de conexión al autenticar administrador.");
+      } finally {
+        btn.disabled = false; btn.innerText = "Entrar";
+      }
     }
 
     function cambiarTabAdmin(tab) {
@@ -588,7 +626,7 @@
               <b>${p.nombre}</b> (${p.categoria}) - ${MONEDA} ${Number(p.precio).toFixed(2)}
               <span class="text-xs px-2 py-0.5 rounded ${p.estado === 'Activo' ? 'bg-green-100 text-green-700' : 'bg-slate-200'}">${p.estado}</span>
             </div>
-            <button onclick="editarProdForm('${safeProd}')" class="text-blue-600 hover:underline text-xs font-semibold">Editar</button>
+            <button type="button" onclick="editarProdForm('${safeProd}')" class="text-blue-600 hover:underline text-xs font-semibold">Editar</button>
           </div>
         `;
       });
@@ -648,7 +686,7 @@
               <b>${a.nombre}</b> (Usuario: <code>${a.usuario}</code>) • <span class="font-semibold text-indigo-600">${a.rol}</span>
               <span class="ml-2 text-xs px-2 py-0.5 rounded ${a.estado === 'Activo' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">${a.estado}</span>
             </div>
-            <button onclick="cargarAdminEnForm('${safeAdmin}')" class="text-blue-600 hover:underline text-xs font-semibold">Editar</button>
+            <button type="button" onclick="cargarAdminEnForm('${safeAdmin}')" class="text-blue-600 hover:underline text-xs font-semibold">Editar</button>
           </div>
         `;
       });
